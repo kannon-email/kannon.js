@@ -1,8 +1,5 @@
-import {
-  type TrackingPolicy,
-  type TrackingWire,
-  toTrackingWire,
-} from "./tracking.js";
+import type { TrackingPolicy, TrackingWire } from "./tracking.js";
+import { toTrackingWire } from "./tracking.js";
 
 export type Recipient =
   | {

@@ -1,22 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { errorFromResponse } from "./kannon-error.js";
-import {
-  type Recipient,
-  type RecipientWire,
-  toRecipientWire,
-} from "./recipient.js";
-import {
-  type TrackingPolicy,
-  type TrackingWire,
-  toTrackingWire,
-} from "./tracking.js";
+import type { Recipient, RecipientWire } from "./recipient.js";
+import { toRecipientWire } from "./recipient.js";
+import type { TrackingPolicy, TrackingWire } from "./tracking.js";
+import { toTrackingWire } from "./tracking.js";
 
 const DEFAULT_ENDPOINT = "https://api.kannon.email/v1";
 const TRAILING_SLASHES = /\/+$/u;
 
 type ContentWire =
-  | { html: string; type: "html" }
-  | { template_id: string; type: "template" };
+  { html: string; type: "html" } | { template_id: string; type: "template" };
 
 interface BatchCreateWire {
   attachments?: { content_base64: string; filename: string }[];
